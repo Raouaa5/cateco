@@ -1,0 +1,12 @@
+{
+  "entrypoints": {
+    "app-admin-entry": {
+      "css": [
+        "/build/app/admin/app-admin-entry.2851ec96.css"
+      ],
+      "js": [
+        "/build/app/admin/app-admin-entry.12fac6e3.js"
+      ]
+    }
+  }
+}

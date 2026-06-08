@@ -1,0 +1,17 @@
+{
+  "entrypoints": {
+    "admin-product-entry": {
+      "js": [
+        "/build/admin/admin-product-entry.822e9708.js"
+      ]
+    },
+    "admin-entry": {
+      "css": [
+        "/build/admin/admin-entry.db7f91aa.css"
+      ],
+      "js": [
+        "/build/admin/admin-entry.254717d5.js"
+      ]
+    }
+  }
+}

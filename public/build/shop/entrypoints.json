@@ -1,0 +1,12 @@
+{
+  "entrypoints": {
+    "shop-entry": {
+      "css": [
+        "/build/shop/shop-entry.2b9b4b3c.css"
+      ],
+      "js": [
+        "/build/shop/shop-entry.d8234d3e.js"
+      ]
+    }
+  }
+}
