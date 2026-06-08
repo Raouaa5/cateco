@@ -78,13 +78,15 @@ Encore
   ))
   ;
 
+Encore.enableVersioning(true);
 const appAdminConfig = Encore.getWebpackConfig();
 
 appAdminConfig.externals = Object.assign({}, appAdminConfig.externals, { window: 'window', document: 'document' });
 appAdminConfig.name = 'app.admin';
 
 shopConfig.name = 'shop';
-module.exports = [shopConfig, appShopConfig];
+adminConfig.name = 'admin';
+module.exports = [shopConfig, appShopConfig, adminConfig, appAdminConfig];
 
 /**
  * Merge controllers.json from multiple files into one and store in cache

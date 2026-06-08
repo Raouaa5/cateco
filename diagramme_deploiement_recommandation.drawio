@@ -1,0 +1,129 @@
+<mxfile host="Electron" modified="2026-05-22" agent="Mozilla/5.0" version="22.0.4" type="device">
+  <diagram id="deployment" name="Deployment Diagram PFE">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ========================================== -->
+        <!-- NODE 1: NAVIGATEUR CLIENT -->
+        <!-- ========================================== -->
+        <mxCell id="n_client" value="« Device »&#xa;Poste Utilisateur" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f5f5f5;strokeColor=#666666;align=center;verticalAlign=top;spacingTop=20;fontSize=12;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="180" height="150" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="c_web_ui" value="« Component »&#xa;Navigateur Web (UI)" style="shape=module;align=left;spacingLeft=20;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="230" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- NODE 2: SERVEUR WEB CATECO -->
+        <!-- ========================================== -->
+        <mxCell id="n_serveur_web" value="« Execution Environment »&#xa;Serveur Web CATECO" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f5f5f5;strokeColor=#666666;align=center;verticalAlign=top;spacingTop=20;fontSize=12;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="140" width="220" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_cateco_platform" value="« Component »&#xa;Plateforme E-commerce&#xa;(Sylius / Symfony PHP)" style="shape=module;align=left;spacingLeft=20;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="220" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- NODE 3: CLOUD ENVIRONMENT (RENDER) -->
+        <!-- ========================================== -->
+        <mxCell id="n_api_render" value="« Cloud Node »&#xa;Plateforme Render" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f5f5f5;strokeColor=#666666;align=center;verticalAlign=top;spacingTop=20;fontSize=12;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="100" width="300" height="320" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_api_rest" value="« Component »&#xa;API REST (FastAPI)" style="shape=module;align=left;spacingLeft=20;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="180" width="260" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_moteur_reco" value="« Component »&#xa;Moteur de Recommandation&#xa;(Machine Learning)" style="shape=module;align=left;spacingLeft=20;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="290" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- NODE 4: SERVEUR DB -->
+        <!-- ========================================== -->
+        <mxCell id="n_db_server" value="« Database Node »&#xa;Serveur de Données" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f5f5f5;strokeColor=#666666;align=center;verticalAlign=top;spacingTop=20;fontSize=12;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="140" width="180" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_db_mysql" value="« Database »&#xa;Base de Données&#xa;(MySQL)" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="985" y="210" width="150" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- NODE 5: SERVEUR CRON -->
+        <!-- ========================================== -->
+        <mxCell id="n_cron_server" value="« Cron Node »&#xa;Tâche Planifiée (Cron Job)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f5f5f5;strokeColor=#666666;align=center;verticalAlign=top;spacingTop=20;fontSize=12;fontStyle=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="490" width="300" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_retrain_pipeline" value="« Component »&#xa;Pipeline de Réentraînement&#xa;(Script Python/PHP)" style="shape=module;align=left;spacingLeft=20;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="560" width="260" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_model_artifact" value="« Artifact »&#xa;Modèle Recommandation (SVD)&#xa;(svd_model_v4.pkl)" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;align=center;verticalAlign=middle;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="660" width="260" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- CONNECTIONS & EDGES -->
+        <!-- ========================================== -->
+        
+        <!-- Edge 1: Navigateur Web <-> Serveur Web CATECO -->
+        <mxCell id="e_ui_to_symfony" value="HTTPS" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#82b366;strokeWidth=2;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_web_ui" target="c_cateco_platform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 2: Serveur Web CATECO <-> FastAPI API REST -->
+        <mxCell id="e_symfony_to_fastapi" value="HTTP (GET /recommendations)" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_cateco_platform" target="c_api_rest">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="280" as="sourcePoint" />
+            <mxPoint x="600" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge 3: API REST -> Recommender Engine -->
+        <mxCell id="e_fastapi_to_ml" value="Local Call" style="endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_api_rest" target="c_moteur_reco">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 4: Recommender Engine -> DB CATECO -->
+        <mxCell id="e_ml_to_db" value="Local Query" style="endArrow=classic;html=1;strokeColor=#666666;strokeWidth=1.5;fontSize=10;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_moteur_reco" target="c_db_mysql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 5: Cron Script -> DB MySQL (Extraction SQL) -->
+        <mxCell id="e_cron_to_db" value="1. Extraction SQL (PDO)" style="endArrow=classic;html=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_retrain_pipeline" target="c_db_mysql">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="890" y="595" as="sourcePoint" />
+            <mxPoint x="1060" y="340" as="targetPoint" />
+            <Array points="930,595;930,450;1060,450;1060,310" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge 6: Cron Script -> Model Artifact -->
+        <mxCell id="e_cron_to_model" value="2. Retrain &amp; Save" style="endArrow=classic;html=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_retrain_pipeline" target="c_model_artifact">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 7: Cron Script -> FastAPI /refresh -->
+        <mxCell id="e_cron_to_refresh" value="3. HTTP POST /refresh" style="endArrow=classic;html=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_retrain_pipeline" target="c_api_rest">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="590" y="595" as="sourcePoint" />
+            <mxPoint x="590" y="233" as="targetPoint" />
+            <Array points="550,595;550,233" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge 8: Model File -> ML Engine -->
+        <mxCell id="e_model_to_ml" value="Dynamic Load" style="endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=11;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_model_artifact" target="c_moteur_reco">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

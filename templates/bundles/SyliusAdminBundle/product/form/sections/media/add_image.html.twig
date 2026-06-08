@@ -1,0 +1,9 @@
+{% set images = hookable_metadata.context.form.images %}
+{% set default_attr = images.vars.button_add.vars.attr|default({}) %}
+{% set my_attr = { class: 'btn btn-outline-primary', formnovalidate: 'formnovalidate', 'data-action': 'live#action:prevent' } %}
+{% set merged_attr = default_attr|merge(my_attr) %}
+{% set attributes = sylius_test_form_attribute('add-image')|sylius_merge_recursive({ label: 'sylius.ui.add_image'|trans, attr: merged_attr }) %}
+
+<div class="d-grid gap-2">
+    {{ form_widget(images.vars.button_add, attributes) }}
+</div>

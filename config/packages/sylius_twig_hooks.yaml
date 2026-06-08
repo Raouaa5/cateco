@@ -5,21 +5,25 @@ sylius_twig_hooks:
             cateco_navbar:
                 template: '@SyliusShop/shared/layout/base/header/cateco_navbar.html.twig'
                 priority: 100
+
         # Homepage products hook
         'sylius.shop.homepage.products':
             default:
                 template: '@SyliusShop/Homepage/_product_card.html.twig'
                 priority: 100
+
         # Forcibly disable the parts causing white space above the navbar
         'sylius_shop.base.header':
             top_bar:
                 enabled: false
             content:
                 enabled: false
-        # Disable generic suggested products on cart page
+
+        # Cart page: disable Sylius default suggestions
         'sylius_shop.cart.index.content':
             suggested_products:
                 enabled: false
+
         # Disable Mollie Cart Subscription Columns
         'sylius_shop.cart.index.content.form.sections.general.items.head':
             recurring:
@@ -28,7 +32,6 @@ sylius_twig_hooks:
             recurring_settings:
                 enabled: false
 
-                
         # Forcibly configure Sylius 2 to use legacy manual overrides for Address Checkout Forms
         'sylius_shop.checkout.address.content.form.addresses#billing_required':
             billing_address:
@@ -59,3 +62,99 @@ sylius_twig_hooks:
             summary:
                 template: '@SyliusShop/checkout/address/sidebar.html.twig'
                 priority: 100
+
+        # ── Admin custom assets ──────────────────────────────────────────────
+        'sylius_admin.base#javascripts':
+            app_admin_javascripts:
+                template: 'admin/javascripts.html.twig'
+                priority: 50
+                
+        'sylius_admin.base#stylesheets':
+            app_admin_stylesheets:
+                template: 'admin/stylesheets.html.twig'
+                priority: 50
+
+        # ── CATECO ML Recommendations ─────────────────────────────────────────
+        # Injected below the product content on the product show page
+        'sylius.shop.product.show.content':
+            cateco_recommendations:
+                template: '@SyliusShop/product/show/_recommendations.html.twig'
+                priority: -100   # always after the main product block
+
+        # ── Taxon delete button on update page ────────────────────────────────
+        'sylius_admin.taxon.update.content.header.title_block.actions':
+            delete_taxon:
+                template: '@SyliusAdmin/taxon/update/content/header/title_block/actions/delete.html.twig'
+                priority: 50
+
+        # ── Product form: hide unwanted tabs (create) ─────────────────────────
+        'sylius_admin.product.create.content.form.side_navigation':
+            taxes:
+                enabled: false
+            shipping:
+                enabled: false
+            attributes:
+                enabled: false
+            mollie:
+                enabled: false
+
+        'sylius_admin.product.create.content.form.sections':
+            taxes:
+                enabled: false
+            shipping:
+                enabled: false
+            translations:
+                template: 'admin/product/form/sections/translations.html.twig'
+                priority: 100
+            attributes:
+                enabled: false
+            mollie:
+                enabled: false
+
+        # ── Product form: hide unwanted tabs (update) ─────────────────────────
+        'sylius_admin.product.update.content.form.side_navigation':
+            taxes:
+                enabled: false
+            shipping:
+                enabled: false
+            attributes:
+                enabled: false
+            mollie:
+                enabled: false
+
+        'sylius_admin.product.update.content.form.sections':
+            taxes:
+                enabled: false
+            shipping:
+                enabled: false
+            translations:
+                template: 'admin/product/form/sections/translations.html.twig'
+                priority: 100
+            attributes:
+                enabled: false
+            mollie:
+                enabled: false
+
+        # ── Variant form: hide unwanted tabs (update) ─────────────────────────
+        'sylius_admin.product_variant.update.content.form.side_navigation':
+            taxes:
+                enabled: false
+            mollie:
+                enabled: false
+
+        'sylius_admin.product_variant.update.content.form.sections':
+            taxes:
+                enabled: false
+            mollie:
+                enabled: false
+
+        # ── Favicon (Onglet Logo) ──────────────────────────────────────────────
+        'sylius_admin.base#metatags':
+            cateco_favicon:
+                template: 'shared/metatags/favicon.html.twig'
+                priority: 200
+
+        'sylius_shop.base#metatags':
+            cateco_favicon:
+                template: 'shared/metatags/favicon.html.twig'
+                priority: 200

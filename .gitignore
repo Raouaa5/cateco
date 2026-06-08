@@ -142,3 +142,26 @@ config/encryption/*.key
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ML models (large binary files — store separately)
+*.pkl
+
+# Python test & debug scripts
+test_*.py
+list_models.py
+
+# Test output files
+test_chat_out*.txt
+tree_output.json
+
+# Scratch / temp directory
+scratch/
+
+# FAISS binary index (regenerate from embeddings script)
+api/faiss_index/*.index
