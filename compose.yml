@@ -2,7 +2,7 @@ services:
   php:
     image: ghcr.io/sylius/sylius-php:8.3-alpine
     volumes:
-      - .:/srv/sylius:delegated
+      - .:/srv/sylius
       - ./php.ini:/usr/local/etc/php/conf.d/custom.ini:ro
     expose:
       - "9000"
@@ -14,6 +14,7 @@ services:
       APP_DEBUG: '0'
       SYLIUS_TIMEZONE: Europe/Paris
       DATABASE_URL: "mysql://sylius:sylius@mysql:3306/sylius?serverVersion=8.0"
+    restart: unless-stopped
 
   mysql:
     image: mysql:8.0
@@ -24,7 +25,7 @@ services:
       MYSQL_USER: sylius
       MYSQL_PASSWORD: sylius
     ports:
-      - "3307:3306"
+      - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
@@ -32,40 +33,19 @@ services:
       timeout: 20s
       interval: 10s
       retries: 10
+    restart: unless-stopped
 
   nginx:
-    image: nginx:alpine  # ← NGINX OFFICIEL (stable)
+    image: nginx:alpine
     ports:
-      - "8080:80"
+      - "80:80"
     volumes:
-      - .:/srv/sylius:delegated,ro
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf  # ← CONFIG CUSTOM
+      - .:/srv/sylius:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
     depends_on:
       - php
+    restart: unless-stopped
 
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    ports:
-      - "8081:80"
-    environment:
-      PMA_HOST: mysql
-      PMA_USER: root
-      PMA_PASSWORD: root
-    depends_on:
-      - mysql
-  node:
-     image: node:20-alpine
-     working_dir: /srv/sylius
-     volumes:
-     - .:/srv/sylius:delegated
-     command: tail -f /dev/null
-  mailhog:
-     image: axllent/mailpit
-     ports:
-      - "1025:1025"
-      - "8025:8025"
-
-  # ── FastAPI recommender (CATECO V4) ───────────────────────────────────────
   recommender:
     build:
       context: .
@@ -73,10 +53,8 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      # Share the full project so api/ and ml/ are both visible inside the container
-      - .:/srv/sylius:delegated
+      - .:/srv/sylius
     environment:
-      # Must match ML_REFRESH_TOKEN in the php service
       REFRESH_TOKEN: ${ML_REFRESH_TOKEN:-changeme}
       TOP_K_DEFAULT: "5"
       MODEL_PATH: /srv/sylius/ml/svd_model_v4.pkl
@@ -87,11 +65,10 @@ services:
       - mysql
     restart: unless-stopped
 
-  # ── Nightly ML cron (runs every night at 02:00) ───────────────────────────
   ml-cron:
     image: ghcr.io/sylius/sylius-php:8.3-alpine
     volumes:
-      - .:/srv/sylius:delegated
+      - .:/srv/sylius
     working_dir: /srv/sylius
     environment:
       APP_ENV: prod
@@ -103,7 +80,6 @@ services:
         condition: service_healthy
       recommender:
         condition: service_started
-    # Run cron daemon: every night at 02:00 UTC, trigger the Symfony command
     command: >
       sh -c "
         echo '0 2 * * * cd /srv/sylius && php bin/console app:ml:retrain >> /var/log/ml-retrain.log 2>&1' | crontab - &&
@@ -111,7 +87,31 @@ services:
       "
     restart: unless-stopped
 
+  db-odoo:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
+    volumes:
+      - odoo_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  odoo:
+    image: odoo:16.0
+    depends_on:
+      - db-odoo
+    ports:
+      - "8069:8069"
+    volumes:
+      - odoo_web_data:/var/lib/odoo
+    environment:
+      - HOST=db-odoo
+      - USER=odoo
+      - PASSWORD=odoo
+    restart: unless-stopped
+
 volumes:
   db_data:
-    external: true
-    name: catecov2_db_data
+  odoo_db_data:
+  odoo_web_data:

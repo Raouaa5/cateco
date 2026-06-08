@@ -9,7 +9,7 @@ class OdooJsonRpcClient
     private ?int $uid = null;
 
     public function __construct(
-        private readonly string $url      = 'http://host.docker.internal:8069/jsonrpc',
+        private readonly string $url      = 'http://odoo:8069/jsonrpc',
         private readonly string $db       = 'cateco_db',
         private readonly string $username = 'admin',
         private readonly string $password = 'admin',
