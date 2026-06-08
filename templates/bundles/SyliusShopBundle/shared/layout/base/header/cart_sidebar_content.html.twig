@@ -60,7 +60,7 @@
     {# Footer with total and action buttons #}
     <div class="cart-sidebar-footer" style="flex-shrink: 0; background: white; z-index: 10;">
         <div class="cart-total-row">
-            <span class="cart-total-label">{{ cart.items|length }} article{{ cart.items|length > 1 ? 's' : '' }}</span>
+            <span class="cart-total-label">{{ cart.totalQuantity }} article{{ cart.totalQuantity > 1 ? 's' : '' }}</span>
             <span class="cart-total-value">{{ cart.total | sylius_format_money(sylius.currencyCode, sylius.localeCode) }}</span>
         </div>
         <div class="cart-actions">

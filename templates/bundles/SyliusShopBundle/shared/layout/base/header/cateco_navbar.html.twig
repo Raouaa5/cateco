@@ -257,6 +257,68 @@
     }
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ── AI Blob Button ──────────────────────────────────────────────────── */
+    .cateco-ai-blob-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: inherit;
+        position: relative;
+    }
+    .cateco-ai-blob-svg {
+        width: 46px;
+        height: 46px;
+        filter: drop-shadow(0 4px 14px rgba(232,119,34,0.55));
+        animation: blob-rotate 8s linear infinite;
+    }
+    @keyframes blob-rotate {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+    }
+    .cateco-ai-blob-path {
+        animation: blob-morph 4s ease-in-out infinite alternate;
+    }
+    @keyframes blob-morph {
+        0%   { d: path("M38,20 C38,30 30,38 20,38 C10,38 2,30 2,20 C2,10 10,2 20,2 C30,2 38,10 38,20 Z"); }
+        16%  { d: path("M36,16 C40,24 34,40 22,39 C10,38 0,28 2,17 C4,6 14,0 24,2 C34,4 32,8 36,16 Z"); }
+        33%  { d: path("M34,12 C42,20 38,36 24,40 C10,44 0,30 2,18 C4,6 16,-2 26,4 C36,10 26,4 34,12 Z"); }
+        50%  { d: path("M38,22 C40,32 30,42 18,38 C6,34 -2,22 4,12 C10,2 24,-2 32,6 C40,14 36,12 38,22 Z"); }
+        66%  { d: path("M36,18 C42,28 34,42 20,40 C6,38 -2,24 4,14 C10,4 26,-2 34,8 C42,18 30,8 36,18 Z"); }
+        83%  { d: path("M34,24 C36,34 26,42 14,38 C2,34 -2,20 6,10 C14,0 30,-2 36,8 C42,18 32,14 34,24 Z"); }
+        100% { d: path("M38,20 C40,30 32,40 20,40 C8,40 0,30 2,18 C4,6 14,-2 26,4 C38,10 36,10 38,20 Z"); }
+    }
+    .cateco-ai-blob-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        width: 20px;
+        height: 20px;
+        pointer-events: none;
+        animation: blob-icon-breathe 4s ease-in-out infinite alternate;
+    }
+    @keyframes blob-icon-breathe {
+        0%   { transform: translate(-50%, -60%) scale(1); }
+        100% { transform: translate(-50%, -60%) scale(1.12); }
+    }
+    .cateco-ai-blob-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #E87722;
+        transition: color 0.2s;
+        white-space: nowrap;
+    }
+    .cateco-ai-blob-wrapper:hover .cateco-ai-blob-label { color: #C85A00; }
+    .cateco-ai-blob-wrapper:hover .cateco-ai-blob-svg {
+        filter: drop-shadow(0 6px 20px rgba(232,119,34,0.8));
+    }
 </style>
 
 <!-- ── PRIMARY NAVBAR ─────────────────────────────────────────────────────── -->
@@ -360,6 +422,7 @@
                 </a>
             {% endif %}
 
+
             {# 🛒 Panier — always visible #}
             <button id="cart-toggle-btn"
                     onclick="toggleCartSidebar()"
@@ -369,6 +432,36 @@
                     onmouseout="this.style.color='var(--color-text-heading)';this.style.transform='scale(1)'">
                 {{ component('sylius_shop:cart:widget', {'template': '@SyliusShop/shared/layout/base/header/navbar_cart_count.html.twig'}) }}
                 <span class="cateco-nav-icon-label" style="font-size:11px;font-weight:700;">Panier</span>
+            </button>
+
+            {# 🤖 AI Assistant — morphing blob button #}
+            <button class="cateco-ai-blob-wrapper cateco-icon-mobile-hidden"
+                    onclick="var btn=document.getElementById('cateco-chat-btn'); if(btn && !btn.classList.contains('open')) btn.click();"
+                    aria-label="Ouvrir l'assistant IA CATECO"
+                    title="Assistant IA Catéco">
+                <div style="position:relative;width:46px;height:46px;display:flex;align-items:center;justify-content:center;">
+                    <svg class="cateco-ai-blob-svg" style="position:absolute;top:0;left:0;" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                        <path class="cateco-ai-blob-path"
+                              d="M38,20 C38,30 30,38 20,38 C10,38 2,30 2,20 C2,10 10,2 20,2 C30,2 38,10 38,20 Z"
+                              fill="url(#blob-grad)" />
+                        <defs>
+                            <radialGradient id="blob-grad" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#F5A048"/>
+                                <stop offset="60%" stop-color="#E87722"/>
+                                <stop offset="100%" stop-color="#C45A00"/>
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                    <svg style="position:relative;z-index:2;width:20px;height:20px;color:white;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <rect x="2" y="8" width="20" height="12" rx="3" stroke-linejoin="round"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 8V6a4 4 0 018 0v2"/>
+                        <circle cx="8.5" cy="14" r="1.5" fill="white" stroke="none"/>
+                        <circle cx="15.5" cy="14" r="1.5" fill="white" stroke="none"/>
+                        <path stroke-linecap="round" d="M9 18h6"/>
+                        <line x1="12" y1="2" x2="12" y2="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="cateco-ai-blob-label cateco-nav-icon-label">Assistant</span>
             </button>
 
             {# ☰ Menu — mobile only, AFTER cart #}
@@ -608,5 +701,114 @@
             var remaining = document.querySelectorAll('#cart-sidebar .cart-item-row').length - 1;
             totalLabel.textContent = remaining + ' article' + (remaining > 1 ? 's' : '');
         }
+    });
+
+    /* ── AJAX Add to Cart ─────────────────────────────────── */
+    function catecoFormatMoney(cents) {
+        // Format an integer amount in cents as a currency string
+        // Detect symbol from existing badge or fallback to €
+        var sample = document.querySelector('.cart-total-value');
+        var symbol = '€';
+        if (sample && /£/.test(sample.textContent)) symbol = '£';
+        else if (sample && /\$/.test(sample.textContent)) symbol = '$';
+        var amount = (cents / 100).toFixed(2);
+        return symbol + amount;
+    }
+
+    function catecoRebuildSidebar(data) {
+        var itemsContainer = document.querySelector('#cart-sidebar .cart-sidebar-items');
+        var footerContainer = document.querySelector('#cart-sidebar .cart-sidebar-footer');
+        var emptyContainer  = document.querySelector('#cart-sidebar .cart-empty');
+
+        if (!data.items || data.items.length === 0) return;
+
+        // Build items HTML
+        var html = '';
+        data.items.forEach(function(item) {
+            var imgHtml = item.image
+                ? '<img src="' + item.image + '" alt="' + item.name + '" class="cart-item-img" onerror="this.src=\'/assets/shop/images/no-image.png\'">'
+                : '<div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;background:#f5f5f5;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#ccc"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>';
+
+            html += '<div class="cart-item-row" data-item-id="' + item.id + '">';
+            html += '<div>' + imgHtml + '</div>';
+            html += '<div class="cart-item-info">';
+            html += '<div class="cart-item-name" title="' + item.name + '">' + item.name + '</div>';
+            html += '<div class="cart-item-qty-price">' + item.quantity + ' × ' + catecoFormatMoney(item.unit_price_int) + '</div>';
+            html += '</div>';
+            html += '<form action="' + item.remove_url + '" method="POST" class="cart-remove-form" onsubmit="this.querySelector(\'button\').disabled=true;">';
+            html += '<button type="submit" class="cart-remove-btn" title="Supprimer">';
+            html += '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+            html += '</button></form>';
+            html += '</div>';
+        });
+
+        // If we had an empty state, replace the whole inner content
+        if (emptyContainer) {
+            var sidebar = document.getElementById('cart-sidebar');
+            // Remove the inner div and rebuild
+            var innerDiv = sidebar.querySelector('[style*="flex-direction: column"]') || sidebar.querySelector('div');
+            if (innerDiv) {
+                innerDiv.innerHTML = '<div class="cart-sidebar-items" style="flex: 1; overflow-y: auto;">' + html + '</div>'
+                    + '<div class="cart-sidebar-footer" style="flex-shrink: 0; background: white; z-index: 10;">'
+                    + '<div class="cart-total-row"><span class="cart-total-label">' + data.quantity + ' article' + (data.quantity > 1 ? 's' : '') + '</span>'
+                    + '<span class="cart-total-value">' + catecoFormatMoney(data.total_int) + '</span></div>'
+                    + '<div class="cart-actions">'
+                    + '<a href="' + data.cart_url + '" class="cart-btn-secondary">Panier</a>'
+                    + '<a href="' + data.checkout_url + '" class="cart-btn-primary">Commander</a>'
+                    + '</div></div>';
+            }
+        } else {
+            // Just update the items list and footer
+            if (itemsContainer) itemsContainer.innerHTML = html;
+            if (footerContainer) {
+                var label = footerContainer.querySelector('.cart-total-label');
+                var value = footerContainer.querySelector('.cart-total-value');
+                if (label) label.textContent = data.quantity + ' article' + (data.quantity > 1 ? 's' : '');
+                if (value) value.textContent = catecoFormatMoney(data.total_int);
+            }
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.cateco-ajax-add-to-cart');
+        if (!btn) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        var url = btn.dataset.ajaxUrl;
+        if (!url) return;
+
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+
+        fetch(url, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/json' }
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            if (data.success) {
+                // 1. Update badge
+                var badge = document.querySelector('#cart-toggle-btn span');
+                if (badge) {
+                    badge.textContent = data.quantity;
+                    var toggleBtn = document.getElementById('cart-toggle-btn');
+                    if (toggleBtn) {
+                        toggleBtn.style.transition = 'transform 0.15s';
+                        toggleBtn.style.transform = 'scale(1.25)';
+                        setTimeout(function() { toggleBtn.style.transform = 'scale(1)'; }, 200);
+                    }
+                }
+                // 2. Rebuild sidebar contents
+                catecoRebuildSidebar(data);
+            }
+        })
+        .catch(function(err) { console.error('AJAX cart error:', err); })
+        .finally(function() {
+            btn.disabled = false;
+            btn.style.opacity = '1';
+        });
     });
 </script>

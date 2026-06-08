@@ -58,11 +58,6 @@ final class RecommendationService
                 // Cache longer for the anonymous fallback (popular products change slowly)
                 $item->expiresAfter($data['fallback'] ? self::CACHE_TTL_FALLBACK : self::CACHE_TTL_KNOWN);
                 
-                // User requested to completely hide recommendations if they are not truly personalized
-                if ($data['fallback'] ?? false) {
-                    return [];
-                }
-                
                 return $data['recommendations'] ?? [];
             });
         } catch (\Throwable $e) {

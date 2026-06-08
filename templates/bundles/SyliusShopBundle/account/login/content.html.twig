@@ -497,7 +497,7 @@ body { background: #F5F4F0 !important; }
                     <a href="{{ path('sylius_shop_request_password_reset_token') }}" class="login-forgot">Mot de passe oublié ?</a>
                 </div>
 
-                {# CSRF Token — inlined directly to ensure it always renders #}
+                {# Firewall CSRF token — required by security.yaml: csrf_parameter: _csrf_shop_security_token, csrf_token_id: shop_authenticate #}
                 <input type="hidden" name="_csrf_shop_security_token" value="{{ csrf_token('shop_authenticate') }}">
 
                 {# Submit #}

@@ -1,0 +1,37 @@
+{% set homepage_path = sylius_bundle_loaded_checker('SyliusShopBundle') ? path('sylius_shop_homepage') : '/' %}
+
+{% if channels|length == 1 %}
+    {% set channel = channels|first %}
+    <a class="" href="{{ sylius_channel_url(homepage_path, channel) }}" target="_blank" rel="noopener">
+        <span data-bs-toggle="tooltip" data-bs-title="{{ 'sylius.ui.view_your_store'|trans }}" data-bs-placement="right" style="color: #f27a22;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <path d="M3 21l18 0"/>
+                <path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4"/>
+                <path d="M5 21l0 -10.15"/>
+                <path d="M19 21l0 -10.15"/>
+                <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4"/>
+            </svg>
+        </span>
+    </a>
+{% elseif channels|length > 1 %}
+    <div class="dropdown">
+        <div type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span data-bs-toggle="tooltip" data-bs-title="{{ 'sylius.ui.view_your_store'|trans }}" data-bs-placement="right" style="color: #f27a22;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M3 21l18 0"/>
+                    <path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4"/>
+                    <path d="M5 21l0 -10.15"/>
+                    <path d="M19 21l0 -10.15"/>
+                    <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4"/>
+                </svg>
+            </span>
+        </div>
+        <ul class="dropdown-menu dropdown-menu-sm-end">
+            {% for channel in channels %}
+                <li><a class="dropdown-item" href="{{ sylius_channel_url(homepage_path, channel) }}" target="_blank" rel="noopener">{{ channel.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}

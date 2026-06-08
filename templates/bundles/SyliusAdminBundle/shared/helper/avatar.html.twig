@@ -1,0 +1,11 @@
+{% macro default(img, class) %}
+    <span class="sylius avatar {{ class }}" style="{% if img %}background-image: url({{ img }});{% else %}background: linear-gradient(135deg, #f27a22, #ffb347); color: white; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);{% endif %} border-radius: 50%;">
+        {% if img is not defined or img is empty %}
+            {{ ux_icon('tabler:user-circle', { 'style': 'width: 100%; height: 100%; opacity: 0.9;' }) }}
+        {% endif %}
+    </span>
+{% endmacro %}
+
+{% macro small(img, class) %}
+    {{ _self.default(img,  'avatar-sm ' ~ class) }}
+{% endmacro %}

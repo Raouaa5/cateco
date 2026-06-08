@@ -38,6 +38,7 @@
                                 data-product-id="{{ product.id }}"
                                 data-toggle-url="{{ path('app_wishlist_toggle', {productId: product.id, _locale: sylius.localeCode}) }}"
                                 data-login-url="{{ path('sylius_shop_login') }}"
+                                {% if not app.user %}onclick="window.location.href='{{ path('sylius_shop_login') }}'; event.stopPropagation(); return false;"{% endif %}
                                 style="position: absolute; top: 12px; right: 12px; background: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: none; color: #E87722; cursor: pointer; z-index: 2; padding: 0;">
                             <svg width="16" height="16" fill="{{ _in_wl ? '#E87722' : 'none' }}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
@@ -93,12 +94,24 @@
 
                         {# Add to cart #}
                         {% if show_add_to_cart and variant is not null %}
-                            {{ component('sylius_shop:product:add_to_cart_form', {
-                                'product': product,
-                                'variant': variant,
-                                'template': '@SyliusShop/product/common/add_to_cart_form.html.twig',
-                                'key': 'rec_' ~ product.id
-                            }) }}
+                            {% if product.simple %}
+                                {{ component('sylius_shop:product:add_to_cart_form', {
+                                    'product': product,
+                                    'variant': variant,
+                                    'template': '@SyliusShop/product/common/add_to_cart_form.html.twig',
+                                    'key': 'rec_' ~ product.id
+                                }) }}
+                            {% else %}
+                                <div class="add-to-cart-form cateco-add-to-cart">
+                                    <a href="{{ path('sylius_shop_product_show', {'slug': product.slug, '_locale': sylius.localeCode}) }}" class="btn-add-to-cart-link" style="text-decoration:none;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                        Voir le produit
+                                    </a>
+                                </div>
+                            {% endif %}
                         {% endif %}
                     </div>
                 </div>

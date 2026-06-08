@@ -48,6 +48,10 @@ services:
         tags:
             - { name: kernel.event_listener, event: sylius.menu.shop.account, method: addWishlistItem }
 
+    App\EventListener\AdminMenuListener:
+        tags:
+            - { name: kernel.event_listener, event: sylius.menu.admin.main, method: removeProductOptions, priority: -100 }
+
     App\EventListener\CartRestorationListener:
         arguments:
             $cartStorage: '@sylius_shop.storage.cart_session'
@@ -58,6 +62,12 @@ services:
     App\Controller\CartItemRemoveController:
         arguments:
             $orderProcessor: '@sylius.order_processing.order_processor'
+        tags: ['controller.service_arguments']
+
+    App\Controller\AjaxCartController:
+        arguments:
+            $cartItemFactory: '@sylius.custom_factory.order_item'
+            $orderItemQuantityModifier: '@sylius.modifier.order_item_quantity'
         tags: ['controller.service_arguments']
 
     sylius_admin.controller.dashboard:
@@ -85,3 +95,15 @@ services:
             $logger: '@logger'
     # RecommendationExtension and ProductRecommendationsContextProvider
     # are auto-wired via the App\ resource scan above.
+
+    # ── Chatbot AI Shopping Assistant ───────────────────────────────────────
+    App\Controller\ChatbotController:
+        arguments:
+            $httpClient:      '@http_client'
+            $logger:          '@logger'
+            $recommenderUrl:  '%env(RECOMMENDER_API_URL)%'
+            $tokenStorage:    '@security.token_storage'
+            $productRepository: '@sylius.repository.product'
+            $localeContext:   '@sylius.context.locale'
+            $channelContext:  '@sylius.context.channel'
+        tags: ['controller.service_arguments']

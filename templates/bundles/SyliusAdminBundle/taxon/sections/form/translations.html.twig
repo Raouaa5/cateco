@@ -1,0 +1,36 @@
+{% set form = hookable_metadata.context.form %}
+{% set prefixes = hookable_metadata.prefixes %}
+
+{# Find the French translation or fallback to the first available #}
+{% set target_locale = 'fr_FR' %}
+{% if form.translations[target_locale] is defined %}
+    {% set translation_form = form.translations[target_locale] %}
+    {% set active_locale = target_locale %}
+{% else %}
+    {% set translation_form = form.translations|first %}
+    {% set active_locale = form.translations|keys|first %}
+{% endif %}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="row">
+            {# Render the form fields for this specific translation #}
+            {% hook 'translations' with { form: translation_form, locale: active_locale, _prefixes: prefixes } %}
+        </div>
+        
+    </div>
+    
+    {# We render other translations as hidden fields to satisfy Symfony Forms, 
+       but we ensure they don't block HTML5 validation by rendering them as pure hidden inputs. #}
+    <div style="display: none;">
+        {% for locale, hidden_translation_form in form.translations %}
+            {% if locale != active_locale %}
+                {% for field in hidden_translation_form %}
+                    {% if field.vars.name != '_token' %}
+                        <input type="hidden" name="{{ field.vars.full_name }}" value="{{ field.vars.value|default('') }}">
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>

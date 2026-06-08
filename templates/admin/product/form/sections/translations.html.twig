@@ -1,0 +1,33 @@
+{% set form = hookable_metadata.context.form %}
+{% set prefixes = hookable_metadata.prefixes %}
+{% set target_locale = 'fr_FR' %}
+
+{# Fallback to the first available translation if fr_FR doesn't exist #}
+{% set fr_form = form.translations[target_locale] ?? form.translations|first %}
+{% set actual_locale = fr_form.vars.name %}
+
+<div class="tab-pane {% if hookable_metadata.configuration.active|default(false) %}show active{% endif %}" id="product-translations" role="tabpanel" tabindex="0">
+    <div class="card mb-3">
+        <div class="card-header">
+            <h2 class="card-title">
+                Détails du Produit
+            </h2>
+        </div>
+        <div class="card-body">
+            {% if fr_form %}
+                <div class="row">
+                    {% hook 'translations' with { form: fr_form, locale: actual_locale, _prefixes: prefixes } %}
+                </div>
+            {% endif %}
+            
+            {# Hide all other languages so they don't clutter the UI but still submit valid data #}
+            <div class="d-none">
+                {% for locale, translation_form in form.translations %}
+                    {% if locale != actual_locale %}
+                        {{ form_widget(translation_form) }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

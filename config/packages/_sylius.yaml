@@ -267,12 +267,12 @@ sylius_user:
 
 sylius_twig_hooks:
     hooks:
-        'sylius_admin.base#stylesheets':
-            app_styles:
-                template: 'admin/stylesheets.html.twig'
-        'sylius_admin.base#javascripts':
-            app_javascripts:
-                template: 'admin/javascripts.html.twig'
+        #'sylius_admin.base#stylesheets':
+        #    app_styles:
+        #        template: 'admin/stylesheets.html.twig'
+        #'sylius_admin.base#javascripts':
+        #    app_javascripts:
+        #        template: 'admin/javascripts.html.twig'
 
         'sylius_shop.base#stylesheets':
             app_styles:

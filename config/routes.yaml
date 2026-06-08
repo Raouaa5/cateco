@@ -1,4 +1,21 @@
 # config/routes.yaml
+
+cateco_chatbot_chat:
+    path: /chatbot/chat
+    methods: [POST]
+    controller: App\Controller\ChatbotController::chat
+
+app_ajax_cart_add_item:
+    path: /{_locale}/ajax/cart/add/{variantId}
+    methods: [POST]
+    controller: App\Controller\AjaxCartController::addItem
+    defaults:
+        _locale: fr_FR
+    requirements:
+        _locale: ^[A-Za-z]{2,4}(_([A-Za-z]{4}|[0-9]{3}))?(_([A-Za-z]{2}|[0-9]{3}))?$
+        variantId: \d+
+
+
 cateco_product_search:
     path: /{_locale}/search
     methods: [GET]

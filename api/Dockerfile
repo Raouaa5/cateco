@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y \
 # Install Python dependencies for the FastAPI service
 WORKDIR /srv/sylius/api
 COPY api/requirements.txt .
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir -r requirements.txt
 
 # The application code is mounted as a volume at runtime (see compose.yml)

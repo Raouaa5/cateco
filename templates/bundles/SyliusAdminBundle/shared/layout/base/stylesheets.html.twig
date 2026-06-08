@@ -51,4 +51,10 @@
         /* This might need more specificity depending on the chart rendering,
            but standard CSS vars should cover most of it. */
     }
+
+    /* ── Hide specific grid actions ── */
+    /* Hide the payment requests list button from the payments grid */
+    a.btn-icon[href*="/payment-requests/"] {
+        display: none !important;
+    }
 </style>

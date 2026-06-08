@@ -1,0 +1,11 @@
+{% import '@SyliusAdmin/shared/helper/money.html.twig' as money %}
+
+{% set unit_promotion_adjustment = constant('Sylius\\Component\\Core\\Model\\AdjustmentInterface::ORDER_UNIT_PROMOTION_ADJUSTMENT') %}
+
+{% set order = hookable_metadata.context.resource %}
+{% set item = hookable_metadata.context.item %}
+{% set first_unit = item.units.first %}
+
+<td class="text-end" {{ sylius_test_html_attribute('unit-discount') }}>
+    {{ money.format(first_unit ? first_unit.adjustmentsTotal(unit_promotion_adjustment) : 0, order.currencyCode) }}
+</td>

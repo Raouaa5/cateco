@@ -81,6 +81,8 @@ services:
       TOP_K_DEFAULT: "5"
       MODEL_PATH: /srv/sylius/ml/svd_model_v4.pkl
       HYBRID_CSV:  /srv/sylius/ml/interactions_hybrid.csv
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
     depends_on:
       - mysql
     restart: unless-stopped
