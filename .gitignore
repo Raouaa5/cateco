@@ -125,12 +125,14 @@ public/dbtest.php
 
 # Data/CSV files
 *.csv
+!ml/interactions_hybrid.csv
 
 # Secret keys
 config/encryption/*.key
 
 # SQL dump files
 *.sql
+!docker/mysql/init/*.sql
 
 # IDE files
 .idea/
